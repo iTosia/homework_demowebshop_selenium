@@ -17,7 +17,6 @@ class LoginPage(BasePage):
     def fill_email(self, email):
         self.fill(self.EMAIL_INPUT, email)
 
-
     def fill_password(self, password):
         self.fill(self.PASSWORD_INPUT, password)
 
