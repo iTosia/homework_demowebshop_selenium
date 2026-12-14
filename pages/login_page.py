@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -29,5 +30,5 @@ class LoginPage(BasePage):
                 expected_conditions.visibility_of_element_located(self.LOGOUT_NAV_LINK)
             )
             return True
-        except TimeoutError:
+        except TimeoutException:
             return False
