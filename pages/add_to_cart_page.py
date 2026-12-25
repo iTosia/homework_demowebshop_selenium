@@ -1,10 +1,12 @@
+import logging
+
 from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
 from pages.base_page import BasePage
 
+logger = logging.getLogger(__name__)
 
 class AddToCartPage(BasePage):
 
@@ -24,6 +26,8 @@ class AddToCartPage(BasePage):
     SHOPPING_CART_QUANTITY = (By.CSS_SELECTOR, "#topcartlink .cart-qty")
 
     def get_original_product_name(self):
+        logger.info(f"Getting original product name")
+
         # Находим карточку нужного товара
         product_card = self.find(self.PRODUCT_ITEM_CARD)
 
@@ -36,6 +40,8 @@ class AddToCartPage(BasePage):
         return product_name.strip()
 
     def open_add_to_cart_page(self):
+        logger.info(f"Opening add-to-cart page")
+
         # Находим карточку товара
         product_card = self.find(self.PRODUCT_ITEM_CARD)
 
@@ -43,10 +49,14 @@ class AddToCartPage(BasePage):
         product_card.find_element(*self.PRODUCT_TITLE_LINK).click()
 
     def add_to_cart_item(self):
+        logger.info(f"Clicking add to-cart button")
+
         # На странице товара нажимаем кнопку Add to cart
         self.click(self.ADD_TO_CART_BTN)
 
     def is_product_item_added(self):
+        logger.info(f"Checking if product item is added")
+
         try:
             # Ожидаем, пока количество товаров в корзине изменится на "(1)"
             WebDriverWait(self.driver, 5).until(
@@ -64,5 +74,7 @@ class AddToCartPage(BasePage):
             return False
 
     def open_shopping_cart_page(self):
+        logger.info(f"Opening shopping cart page")
+
         # Переходим на страницу корзины
         self.click(self.SHOPPING_CART_LINK)

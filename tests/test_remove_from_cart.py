@@ -1,6 +1,8 @@
+import logging
 from pages.add_to_cart_page import AddToCartPage
 from pages.shopping_cart_page import ShoppingCartPage
 
+logger = logging.getLogger(__name__)
 
 def test_remove_from_cart(driver):
 
@@ -11,6 +13,7 @@ def test_remove_from_cart(driver):
 
     # Получаем оригинальное название товара из каталога для поиска товара в корзине
     product_name = add_to_cart_page.get_original_product_name()
+    logger.debug(f"Original product name: {product_name}")
 
     # Act: добавляем товар в корзину
 

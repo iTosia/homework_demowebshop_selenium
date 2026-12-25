@@ -1,8 +1,10 @@
+import logging
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
-
 from pages.base_page import BasePage
 
+logger = logging.getLogger(__name__)
 
 class ShoppingCartPage(BasePage):
 
@@ -19,6 +21,8 @@ class ShoppingCartPage(BasePage):
     UPDATE_CART_BTN = (By.CSS_SELECTOR, "input[name='updatecart']")
 
     def get_cart_product_names(self):
+        logger.info(f"Getting list of cart product names")
+
         # Получаем все строки таблицы с товарами в корзине
         rows = self.driver.find_elements(*self.CART_ROWS)
 
@@ -44,6 +48,8 @@ class ShoppingCartPage(BasePage):
         return product_names
 
     def is_product_in_cart(self, product_name):
+        logger.info(f"Checking if the product '{product_name}' is in cart")
+
         # Получаем список товаров в корзине
         product_names = self.get_cart_product_names()
 
@@ -51,6 +57,7 @@ class ShoppingCartPage(BasePage):
         return product_name in product_names
 
     def remove_product_from_cart(self, product_name):
+        logger.info(f"Removing the product '{product_name}' from cart")
 
         # Получаем все строки таблицы с товарами
         rows = self.driver.find_elements(*self.CART_ROWS)
