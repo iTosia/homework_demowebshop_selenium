@@ -7,6 +7,9 @@
 venv/
 env/
 
+logs/
+screenshots/
+
 # Python cache
 __pycache__/
 *.py[cod]
