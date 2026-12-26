@@ -35,7 +35,7 @@ def pytest_runtest_makereport(item, call):
 def save_screenshot_on_failure(request, driver):
     yield
 
-    setup_report = getattr(request.node, "rep_setUp", None)
+    setup_report = getattr(request.node, "rep_setup", None)
     call_report = getattr(request.node, "rep_call", None)
     failed = (setup_report and setup_report.failed) or (call_report and call_report.failed)
 
