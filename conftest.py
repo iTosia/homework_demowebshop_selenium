@@ -20,7 +20,7 @@ def credentials():
     email = os.getenv("TEST_EMAIL")
     password = os.getenv("TEST_PASSWORD")
     if not email or not password:
-        pytest.fail("Set the TEST_EMAIL и TEST_PASSWORD (check file: .env.example)")
+        pytest.fail("Set the TEST_EMAIL and TEST_PASSWORD (check file: .env.example)")
     return email, password
 
 @pytest.fixture(scope="function")
