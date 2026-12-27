@@ -6,43 +6,43 @@ logger = logging.getLogger(__name__)
 
 def test_remove_from_cart(driver):
 
-    # Arrange: подготовка товара
+    # Arrange: product preparation
 
-    # Создаём объект страницы товара
+    # Create a product page object
     add_to_cart_page = AddToCartPage(driver)
 
-    # Получаем оригинальное название товара из каталога для поиска товара в корзине
+    # Retrieve the original product name from the catalog to search for the item in the cart
     product_name = add_to_cart_page.get_original_product_name()
     logger.debug(f"Original product name: {product_name}")
 
-    # Act: добавляем товар в корзину
+    # Act: add the item to the cart
 
-    # Открываем страницу выбранного товара
+    # Open the page for the selected product
     add_to_cart_page.open_add_to_cart_page()
 
-    # Добавляем товар в корзину
+    # Adding the item to the cart
     add_to_cart_page.add_to_cart_item()
 
-    # Проверяем, что товар успешно добавлен
+    # Verify that the item has been successfully added
     assert add_to_cart_page.is_product_item_added()
 
-    # Переходим на страницу корзины
+    # Go to the cart page
     add_to_cart_page.open_shopping_cart_page()
 
-    # Создаём объект страницы корзины
+    # Create a cart page object
     shopping_cart_page = ShoppingCartPage(driver)
 
-    # Precondition: проверяем наличие товара
+    # Precondition: checking product availability
 
-    # Убеждаемся, что нужный товар действительно находится в корзине
+    # We verify that the desired item is indeed in the cart
     assert shopping_cart_page.is_product_in_cart(product_name)
 
-    # Act: удаляем товар из корзины
+    # Act: removing an item from the cart
 
-    # Вызываем метод удаления нужного товара
+    # We call the method to delete the required product
     shopping_cart_page.remove_product_from_cart(product_name)
 
-    # Assert: проверяем результат удаления
+    # Assert: checking the result of the deletion
 
-    # Проверяем, что удалённый товар больше не присутствует в корзине
+    # Verify that the removed item is no longer present in the cart
     assert not shopping_cart_page.is_product_in_cart(product_name)
