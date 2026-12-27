@@ -1,6 +1,8 @@
 import pytest
 import re
 import logging
+import os
+from dotenv import load_dotenv
 from pathlib import Path
 from datetime import datetime
 from selenium import webdriver
@@ -8,9 +10,18 @@ from utils.logger_config import configure_logger
 from selenium.webdriver.support.event_firing_webdriver import EventFiringWebDriver
 from utils.selenium_listener import SeleniumEventListener
 
+load_dotenv()
 configure_logger()
 logger = logging.getLogger(__name__)
 SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
+
+@pytest.fixture(scope="session")
+def credentials():
+    email = os.getenv("TEST_EMAIL")
+    password = os.getenv("TEST_PASSWORD")
+    if not email or not password:
+        pytest.fail("Set the TEST_EMAIL и TEST_PASSWORD (check file: .env.example)")
+    return email, password
 
 @pytest.fixture(scope="function")
 def driver():

@@ -1,5 +1,4 @@
 import logging
-
 from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
@@ -35,11 +34,11 @@ class RegistrationPage(BasePage):
         self.fill(self.EMAIL_INPUT, email)
 
     def fill_password(self, password):
-        logger.info(f"Filling the registration form with password {password}")
+        logger.info(f"Filling the registration form with password")
         self.fill(self.PASSWORD_INPUT, password)
 
     def fill_confirm_password(self, password):
-        logger.info(f"Filling the registration form with confirm password {password}")
+        logger.info(f"Filling the registration form with confirm password")
         self.fill(self.CONFIRM_PASSWORD_INPUT, password)
 
     def submit_registration(self):

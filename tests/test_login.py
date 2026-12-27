@@ -1,22 +1,20 @@
 import logging
-
 from pages.login_page import LoginPage
 
 logger = logging.getLogger(__name__)
 
-VALID_EMAIL = "anatosiy.8@gmail.com"
-VALID_PASSWORD = "Manuel12345$"
+def test_login_success(driver, credentials):
+    email, password = credentials
 
-def test_login_success(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
     logger.debug(f"Opened login form")
 
-    login_page.fill_email(VALID_EMAIL)
+    login_page.fill_email(email)
     logger.debug(f"Fill the valid email")
 
-    login_page.fill_password(VALID_PASSWORD)
+    login_page.fill_password(password)
     logger.debug(f"Fill the valid password")
 
     login_page.submit_login()

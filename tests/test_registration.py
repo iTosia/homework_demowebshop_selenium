@@ -1,11 +1,9 @@
 import logging
-
 from faker import Faker
 from models.user import User
 from pages.registration_page import RegistrationPage
 
 fake = Faker()
-
 logger = logging.getLogger(__name__)
 
 def test_registration_success(driver):
@@ -30,10 +28,10 @@ def test_registration_success(driver):
     logger.debug(f"Email: {user.email}")
 
     registration_page.fill_password(user.password)
-    logger.debug(f"Password: {user.password}")
+    logger.debug(f"Password")
 
     registration_page.fill_confirm_password(user.password)
-    logger.debug(f"Confirm password: {user.password}")
+    logger.debug(f"Confirm password")
 
     registration_page.submit_registration()
 
